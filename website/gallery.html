@@ -296,11 +296,10 @@ async function loadGallery(){
 }
 
 function renderMedia(){
-
+	
     const media = (sessionData.media || []).filter(item =>
-        item.category === activeCategory &&
-        item.upload_status === "uploaded" &&
-        item.secure_url
+    item.category === activeCategory &&
+    item.secure_url
     );
 
     if(media.length === 0){
