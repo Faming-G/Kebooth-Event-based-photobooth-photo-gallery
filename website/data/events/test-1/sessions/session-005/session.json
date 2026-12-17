@@ -1,0 +1,16 @@
+{
+    "session_id": "session-005",
+    "event_id": "test-1",
+    "created_at": "2026-12-18T00:01:08+07:00",
+    "completed_at": "2026-12-18T00:01:28+07:00",
+    "status": "completed",
+    "media_count": 1,
+    "media": [
+        {
+            "filename": "Ketapang Regency Emblem - Colored - 2048x2048 - zonalogo.com.png",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797526892/QRBooth/test-1/session-005/originals/Ketapang%20Regency%20Emblem%20-%20Colored%20-%202048x2048%20-%20zonalogo.com.png"
+        }
+    ]
+}
