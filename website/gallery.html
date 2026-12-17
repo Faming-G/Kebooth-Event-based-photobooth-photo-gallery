@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Session Gallery — QRBooth</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+    font-family:Arial,sans-serif;
+    background:#f6efe3;
+    color:#1d1815;
+    min-height:100vh;
+}
+
+header{
+    padding:22px 7%;
+    border-bottom:1px solid #e3d7c1;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    text-decoration:none;
+    color:#1d1815;
+}
+
+.logo span{color:#8b2733}
+
+main{
+    max-width:1100px;
+    margin:auto;
+    padding:45px 24px;
+}
+
+.back{
+    display:inline-block;
+    margin-bottom:30px;
+    color:#8b2733;
+    text-decoration:none;
+    font-size:13px;
+    font-weight:bold;
+}
+
+.label{
+    color:#8b2733;
+    font-size:12px;
+    font-weight:bold;
+    letter-spacing:3px;
+    margin-bottom:12px;
+}
+
+h1{
+    font-size:clamp(32px,5vw,48px);
+    letter-spacing:-2px;
+    margin-bottom:12px;
+}
+
+.subtitle{
+    color:#76695e;
+    font-size:14px;
+    line-height:1.8;
+}
+
+.tabs{
+    display:flex;
+    gap:10px;
+    flex-wrap:wrap;
+    margin:35px 0 25px;
+}
+
+.tab{
+    padding:12px 20px;
+    border:1px solid #d5c7b3;
+    border-radius:30px;
+    background:transparent;
+    color:#52473d;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.tab.active{
+    background:#48060d;
+    color:#fff;
+    border-color:#48060d;
+}
+
+.media-grid{
+    display:grid;
+    grid-template-columns:repeat(
+        auto-fill,minmax(210px,1fr)
+    );
+    gap:18px;
+}
+
+.media-card{
+    background:#fffdf9;
+    border:1px solid #e3d7c1;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+.media-preview{
+    width:100%;
+    height:230px;
+    object-fit:cover;
+    display:block;
+    background:#e3d7c1;
+    cursor:pointer;
+}
+
+video.media-preview{
+    cursor:default;
+}
+
+.media-info{
+    padding:15px;
+}
+
+.filename{
+    font-size:13px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.media-type{
+    color:#76695e;
+    font-size:11px;
+    margin-top:7px;
+}
+
+.download{
+    display:block;
+    text-align:center;
+    margin-top:14px;
+    padding:11px;
+    background:#48060d;
+    color:#fff;
+    border-radius:6px;
+    text-decoration:none;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.message{
+    background:#fffdf9;
+    padding:30px;
+    border-radius:10px;
+    color:#76695e;
+    text-align:center;
+    grid-column:1/-1;
+}
+
+.viewer{
+    position:fixed;
+    inset:0;
+    z-index:10;
+    background:#000e;
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.viewer.open{display:flex}
+
+.viewer img{
+    max-width:95%;
+    max-height:90vh;
+    object-fit:contain;
+}
+
+.close{
+    position:absolute;
+    top:20px;
+    right:25px;
+    color:white;
+    background:none;
+    border:none;
+    font-size:35px;
+    cursor:pointer;
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    border-top:1px solid #e3d7c1;
+    color:#76695e;
+    font-size:12px;
+}
+
+@media(max-width:600px){
+    header{padding:20px}
+    main{padding:35px 18px}
+    .media-grid{
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:10px;
+    }
+    .media-preview{height:170px}
+    .media-info{padding:10px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<a href="./index.html" class="logo">QR<span>Booth</span></a>
+</header>
+
+<main>
+
+<a id="back-link" href="./index.html" class="back">
+← KEMBALI KE EVENT
+</a>
+
+<div class="label">SESSION GALLERY</div>
+
+<h1 id="session-name">Memuat galeri...</h1>
+
+<p class="subtitle" id="event-info"></p>
+
+<div class="tabs" id="tabs">
+    <button class="tab active" data-category="originals">Originals</button>
+    <button class="tab" data-category="prints">Prints</button>
+    <button class="tab" data-category="animated">Animated</button>
+</div>
+
+<div class="media-grid" id="media-grid">
+    <div class="message">Memuat media...</div>
+</div>
+
+</main>
+
+<div class="viewer" id="viewer">
+    <button class="close" id="close-viewer">&times;</button>
+    <img id="viewer-image" alt="Preview foto">
+</div>
+
+<footer>© 2026 QRBooth · Digital Photo Gallery</footer>
+
+<script>
+const params = new URLSearchParams(location.search);
+const eventId = params.get("event");
+const sessionId = params.get("session");
+
+const grid = document.getElementById("media-grid");
+let sessionData = null;
+let activeCategory = "originals";
+
+function escapeHTML(value){
+    return String(value ?? "").replace(/[&<>"']/g,c=>({
+        "&":"&amp;","<":"&lt;",">":"&gt;",
+        '"':"&quot;","'":"&#39;"
+    })[c]);
+}
+
+function safeId(value){
+    return /^[a-zA-Z0-9_-]+$/.test(value || "");
+}
+
+async function loadGallery(){
+
+    if(!safeId(eventId) || !safeId(sessionId)){
+        throw new Error("Alamat galeri tidak valid.");
+    }
+
+    const base = `./data/events/${encodeURIComponent(eventId)}`;
+
+    const [eventResponse,sessionResponse] = await Promise.all([
+        fetch(`${base}/event.json`),
+        fetch(`${base}/sessions/${encodeURIComponent(sessionId)}/session.json`)
+    ]);
+
+    if(!eventResponse.ok || !sessionResponse.ok){
+        throw new Error("Data event atau sesi tidak ditemukan.");
+    }
+
+    const event = await eventResponse.json();
+    sessionData = await sessionResponse.json();
+
+    document.title = `${sessionId} — ${event.event_name} — QRBooth`;
+
+    document.getElementById("session-name").textContent = sessionId;
+
+    document.getElementById("event-info").textContent =
+        `${event.event_name} · ${event.location || "-"}`;
+
+    document.getElementById("back-link").href =
+        `./event.html?id=${encodeURIComponent(eventId)}`;
+
+    renderMedia();
+}
+
+function renderMedia(){
+
+    const media = (sessionData.media || []).filter(item =>
+        item.category === activeCategory &&
+        item.upload_status === "uploaded" &&
+        item.secure_url
+    );
+
+    if(media.length === 0){
+        grid.innerHTML = `
+            <div class="message">
+                Belum ada media tersedia dalam kategori ini.
+            </div>
+        `;
+        return;
+    }
+
+    grid.innerHTML = media.map(item => {
+
+        const url = escapeHTML(item.secure_url);
+        const filename = escapeHTML(item.filename);
+        const isVideo = item.media_type === "video";
+        const isGif = item.media_type === "gif";
+
+        let preview;
+
+        if(isVideo){
+            preview = `
+                <video class="media-preview"
+                    src="${url}"
+                    controls
+                    preload="metadata">
+                </video>
+            `;
+        }else{
+            preview = `
+                <img class="media-preview"
+                    src="${url}"
+                    alt="${filename}"
+                    loading="lazy">
+            `;
+        }
+
+        return `
+            <article class="media-card">
+                ${preview}
+
+                <div class="media-info">
+                    <div class="filename">${filename}</div>
+
+                    <div class="media-type">
+                        ${isVideo ? "VIDEO" : isGif ? "GIF" : "PHOTO"}
+                    </div>
+
+                    <a class="download"
+                       href="${url}"
+                       target="_blank"
+                       rel="noopener">
+                       LIHAT / UNDUH
+                    </a>
+                </div>
+            </article>
+        `;
+    }).join("");
+
+    grid.querySelectorAll(".media-preview").forEach(element => {
+        if(element.tagName === "IMG"){
+            element.addEventListener("click",()=>{
+                document.getElementById("viewer-image").src =
+                    element.src;
+                document.getElementById("viewer").classList.add("open");
+            });
+        }
+    });
+}
+
+document.querySelectorAll(".tab").forEach(button=>{
+    button.addEventListener("click",()=>{
+        document.querySelectorAll(".tab").forEach(tab=>
+            tab.classList.remove("active")
+        );
+
+        button.classList.add("active");
+        activeCategory = button.dataset.category;
+        renderMedia();
+    });
+});
+
+document.getElementById("close-viewer").onclick=()=>{
+    document.getElementById("viewer").classList.remove("open");
+    document.getElementById("viewer-image").src="";
+};
+
+document.getElementById("viewer").onclick=event=>{
+    if(event.target.id==="viewer"){
+        document.getElementById("viewer").classList.remove("open");
+        document.getElementById("viewer-image").src="";
+    }
+};
+
+loadGallery().catch(error=>{
+    document.getElementById("session-name").textContent =
+        "Galeri tidak tersedia";
+
+    grid.innerHTML = `
+        <div class="message">${escapeHTML(error.message)}</div>
+    `;
+});
+</script>
+
+</body>
+</html>

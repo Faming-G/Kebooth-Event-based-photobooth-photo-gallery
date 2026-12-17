@@ -1,0 +1,9 @@
+[
+    {
+        "event_id": "test-1",
+        "event_name": "Test 1",
+        "event_date": "2026-12-17",
+        "location": "GIK UGM",
+        "status": "active"
+    }
+]

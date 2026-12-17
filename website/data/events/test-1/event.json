@@ -1,0 +1,31 @@
+{
+    "event_id": "test-1",
+    "event_name": "Test 1",
+    "event_date": "2026-12-17",
+    "location": "GIK UGM",
+    "created_at": "2026-12-17T21:35:49+07:00",
+    "status": "active",
+    "sessions": [
+        {
+            "session_id": "session-001",
+            "status": "completed",
+            "media_count": 0,
+            "created_at": "2026-12-17T21:37:49+07:00",
+            "completed_at": "2026-12-17T21:38:15+07:00"
+        },
+        {
+            "session_id": "session-002",
+            "status": "completed",
+            "media_count": 1,
+            "created_at": "2026-12-17T23:08:28+07:00",
+            "completed_at": "2026-12-17T23:08:48+07:00"
+        },
+        {
+            "session_id": "session-003",
+            "status": "completed",
+            "media_count": 1,
+            "created_at": "2026-12-17T23:20:05+07:00",
+            "completed_at": "2026-12-17T23:20:25+07:00"
+        }
+    ]
+}

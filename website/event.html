@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Gallery — QRBooth</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f6efe3;
+            color: #1d1815;
+            min-height: 100vh;
+        }
+
+        header {
+            padding: 24px 7%;
+            border-bottom: 1px solid #e3d7c1;
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            text-decoration: none;
+            color: #1d1815;
+        }
+
+        .logo span {
+            color: #8b2733;
+        }
+
+        main {
+            max-width: 1050px;
+            margin: auto;
+            padding: 55px 24px;
+        }
+
+        .back {
+            display: inline-block;
+            margin-bottom: 35px;
+            color: #8b2733;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .event-label {
+            color: #8b2733;
+            font-size: 12px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            margin-bottom: 14px;
+        }
+
+        h1 {
+            font-size: clamp(34px, 6vw, 52px);
+            letter-spacing: -2px;
+            margin-bottom: 15px;
+        }
+
+        .event-meta {
+            color: #76695e;
+            font-size: 14px;
+            line-height: 1.9;
+        }
+
+        .session-section {
+            margin-top: 55px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 22px;
+        }
+
+        .section-heading h2 {
+            font-size: 21px;
+        }
+
+        #session-count {
+            color: #76695e;
+            font-size: 13px;
+        }
+
+        .session-grid {
+            display: grid;
+            grid-template-columns: repeat(
+                auto-fill,
+                minmax(240px, 1fr)
+            );
+            gap: 20px;
+        }
+
+        .session-card {
+            display: block;
+            background: #fffdf9;
+            border: 1px solid #e3d7c1;
+            border-radius: 12px;
+            padding: 23px;
+            text-decoration: none;
+            color: inherit;
+            transition: .2s;
+        }
+
+        .session-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 30px #1d18151a;
+        }
+
+        .session-number {
+            font-size: 12px;
+            color: #8b2733;
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 17px;
+        }
+
+        .session-card h3 {
+            font-size: 23px;
+            margin-bottom: 12px;
+        }
+
+        .session-details {
+            font-size: 13px;
+            color: #76695e;
+            line-height: 1.9;
+        }
+
+        .open-link {
+            display: inline-block;
+            margin-top: 22px;
+            color: #8b2733;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .message {
+            padding: 30px;
+            background: #fffdf9;
+            border-radius: 10px;
+            color: #76695e;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            border-top: 1px solid #e3d7c1;
+            color: #76695e;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            header {
+                padding: 20px;
+            }
+
+            main {
+                padding-top: 35px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="./index.html" class="logo">
+        QR<span>Booth</span>
+    </a>
+</header>
+
+<main>
+
+    <a href="./index.html" class="back">
+        ← KEMBALI KE DAFTAR EVENT
+    </a>
+
+    <section>
+        <div class="event-label">EVENT GALLERY</div>
+
+        <h1 id="event-name">Memuat event...</h1>
+
+        <div class="event-meta">
+            <div id="event-date"></div>
+            <div id="event-location"></div>
+        </div>
+    </section>
+
+    <section class="session-section">
+
+        <div class="section-heading">
+            <h2>Photo Sessions</h2>
+            <span id="session-count">Memuat sesi...</span>
+        </div>
+
+        <div id="session-list" class="session-grid">
+            <div class="message">Memuat daftar sesi...</div>
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 QRBooth · Digital Photo Gallery
+</footer>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const eventId = params.get("id");
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value + "T00:00:00");
+
+    return date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function formatDateTime(value) {
+    if (!value) return "-";
+
+    const date = new Date(value);
+
+    return date.toLocaleString("id-ID", {
+        day: "numeric",
+        month: "short",
+        year: "numeric",
+        hour: "2-digit",
+        minute: "2-digit"
+    });
+}
+
+async function loadEvent() {
+    const sessionList = document.getElementById("session-list");
+    const sessionCount = document.getElementById("session-count");
+
+    if (!eventId || !/^[a-zA-Z0-9_-]+$/.test(eventId)) {
+        throw new Error("ID event tidak valid.");
+    }
+
+    const response = await fetch(
+        `./data/events/${encodeURIComponent(eventId)}/event.json`
+    );
+
+    if (!response.ok) {
+        throw new Error("Event tidak ditemukan.");
+    }
+
+    const event = await response.json();
+
+    document.title = `${event.event_name} — QRBooth`;
+
+    document.getElementById("event-name").textContent =
+        event.event_name;
+
+    document.getElementById("event-date").textContent =
+        "📅 " + formatDate(event.event_date);
+
+    document.getElementById("event-location").textContent =
+        "📍 " + (event.location || "-");
+
+    const sessions = (event.sessions || []).filter(
+        session => session.status === "completed"
+    );
+
+    const sessionResults = await Promise.all(
+        sessions.map(async session => {
+            try {
+                const sessionResponse = await fetch(
+                    `./data/events/${encodeURIComponent(eventId)}/sessions/${encodeURIComponent(session.session_id)}/session.json`
+                );
+
+                if (!sessionResponse.ok) {
+                    throw new Error("Metadata sesi tidak ditemukan.");
+                }
+
+                const data = await sessionResponse.json();
+
+                return {
+                    ...session,
+                    media_count: data.media_count ?? 0,
+                    created_at: data.created_at
+                };
+
+            } catch (error) {
+                console.error(session.session_id, error);
+                return session;
+            }
+        })
+    );
+
+    sessionResults.sort((a, b) =>
+        a.session_id.localeCompare(b.session_id)
+    );
+
+    sessionCount.textContent =
+        `${sessionResults.length} Sesi`;
+
+    if (sessionResults.length === 0) {
+        sessionList.innerHTML = `
+            <div class="message">
+                Belum ada sesi foto untuk event ini.
+            </div>
+        `;
+        return;
+    }
+
+    sessionList.innerHTML = sessionResults.map(session => `
+        <a class="session-card"
+           href="./gallery.html?event=${encodeURIComponent(eventId)}&session=${encodeURIComponent(session.session_id)}">
+
+            <div class="session-number">
+                PHOTO SESSION
+            </div>
+
+            <h3>${escapeHTML(session.session_id)}</h3>
+
+            <div class="session-details">
+                📷 ${Number(session.media_count || 0)} media<br>
+                🕒 ${formatDateTime(session.created_at)}
+            </div>
+
+            <span class="open-link">
+                BUKA GALERI →
+            </span>
+        </a>
+    `).join("");
+}
+
+loadEvent().catch(error => {
+    document.getElementById("event-name").textContent =
+        "Event tidak tersedia";
+
+    document.getElementById("event-date").textContent = "";
+
+    document.getElementById("event-location").textContent = "";
+
+    document.getElementById("session-count").textContent = "";
+
+    document.getElementById("session-list").innerHTML = `
+        <div class="message">
+            ${escapeHTML(error.message)}
+        </div>
+    `;
+});
+</script>
+
+</body>
+</html>

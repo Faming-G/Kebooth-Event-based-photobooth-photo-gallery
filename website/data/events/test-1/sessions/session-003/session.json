@@ -1,0 +1,16 @@
+{
+    "session_id": "session-003",
+    "event_id": "test-1",
+    "created_at": "2026-12-17T23:20:05+07:00",
+    "completed_at": "2026-12-17T23:20:25+07:00",
+    "status": "completed",
+    "media_count": 1,
+    "media": [
+        {
+            "filename": "IMG_7064.JPEG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797524429/QRBooth/test-1/session-003/originals/IMG_7064.jpg"
+        }
+    ]
+}
