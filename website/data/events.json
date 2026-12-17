@@ -5,5 +5,12 @@
         "event_date": "2026-12-17",
         "location": "GIK UGM",
         "status": "active"
+    },
+    {
+        "event_id": "test-2",
+        "event_name": "Test 2",
+        "event_date": "2026-12-17",
+        "location": "Rumah Boedjang",
+        "status": "active"
     }
 ]

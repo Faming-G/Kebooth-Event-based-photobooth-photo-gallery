@@ -1,0 +1,9 @@
+{
+    "event_id": "test-2",
+    "event_name": "Test 2",
+    "event_date": "2026-12-17",
+    "location": "Rumah Boedjang",
+    "created_at": "2026-12-17T23:52:00+07:00",
+    "status": "active",
+    "sessions": []
+}
