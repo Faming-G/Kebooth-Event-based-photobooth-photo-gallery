@@ -1,0 +1,17 @@
+{
+    "event_id": "rumah-boedjang",
+    "event_name": "Rumah Boedjang",
+    "event_date": "2026-12-18",
+    "location": "RB",
+    "created_at": "2026-12-18T19:18:09+07:00",
+    "status": "active",
+    "sessions": [
+        {
+            "session_id": "session-001",
+            "status": "completed",
+            "media_count": 3,
+            "created_at": "2026-12-18T19:19:06+07:00",
+            "completed_at": "2026-12-18T19:19:32+07:00"
+        }
+    ]
+}

@@ -12,5 +12,12 @@
         "event_date": "2026-12-17",
         "location": "Rumah Boedjang",
         "status": "active"
+    },
+    {
+        "event_id": "rumah-boedjang",
+        "event_name": "Rumah Boedjang",
+        "event_date": "2026-12-18",
+        "location": "RB",
+        "status": "active"
     }
 ]
