@@ -1,0 +1,28 @@
+{
+    "session_id": "session-002",
+    "event_id": "rumah-boedjang",
+    "created_at": "2026-12-18T19:21:06+07:00",
+    "completed_at": "2026-12-18T19:21:44+07:00",
+    "status": "completed",
+    "media_count": 3,
+    "media": [
+        {
+            "filename": "IMG_0008_20261218_192105.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797596506/QRBooth/rumah-boedjang/session-002/originals/IMG_0008_20261218_192105.jpg"
+        },
+        {
+            "filename": "20261218_192122_758.jpg",
+            "category": "prints",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797596508/QRBooth/rumah-boedjang/session-002/prints/20261218_192122_758.jpg"
+        },
+        {
+            "filename": "thumb_20261218_192122_758.jpg",
+            "category": "prints",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797596508/QRBooth/rumah-boedjang/session-002/prints/thumb_20261218_192122_758.jpg"
+        }
+    ]
+}
