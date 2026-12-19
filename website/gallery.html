@@ -1,126 +1,39 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211d1d"><title>Session Gallery — QRBooth</title><style>
-:root{--bg:#f5f3ef;--panel:#fff;--ink:#24211f;--muted:#88817b;--line:#e9e5df;--accent:#762b3c;--accent-soft:#f5e9ec;--nav:#211d1d;--shadow:0 8px 28px rgba(35,27,25,.045)}
-*{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
-a{text-decoration:none;color:inherit}
-button{font:inherit}
-.app{min-height:100vh}
-.sidebar{position:fixed;inset:0 auto 0 0;width:244px;background:var(--nav);color:#fff;padding:27px 18px;display:flex;flex-direction:column;z-index:10}
-.brand{display:flex;align-items:center;gap:11px;padding:0 10px 35px;font-size:22px;font-weight:850;letter-spacing:-1px}
-.brand-mark{height:35px;width:35px;border-radius:11px;background:#8d4051;display:grid;place-items:center;color:white;font-size:16px}
-.brand span:last-child{color:#e8cbd1}
-.nav-label{font-size:9px;letter-spacing:2px;color:#8f8785;font-weight:800;padding:0 12px;margin:10px 0 12px}
-.nav-link{display:flex;align-items:center;gap:12px;padding:12px;border-radius:9px;color:#c5bfbc;font-size:12px;font-weight:650;margin-bottom:5px;transition:.2s}
-.nav-link:hover,.nav-link.active{background:#ffffff12;color:#fff}
-.nav-link.active{box-shadow:inset 3px 0 #c47b8b}
-.nav-icon{width:18px;text-align:center;font-size:15px}
-.sidebar-bottom{margin-top:auto;border-top:1px solid #ffffff1c;padding:20px 10px 0;color:#8f8785;font-size:10px;line-height:1.8}
-.main{margin-left:244px;min-height:100vh}
-.topbar{height:72px;background:#ffffffd9;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 42px;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
-.breadcrumb{font-size:12px;color:var(--muted)}.breadcrumb strong{color:var(--ink)}
-.top-right{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
-.avatar{height:32px;width:32px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:800}
-.content{width:min(1200px,100%);padding:38px 42px 70px;margin:auto}
-.welcome{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:30px}
-.eyebrow{font-size:9px;letter-spacing:2.2px;font-weight:850;color:var(--accent);margin-bottom:11px}
-h1{font-size:clamp(27px,3vw,36px);letter-spacing:-1.2px;line-height:1.15}
-.subtitle{color:var(--muted);font-size:12px;margin-top:9px;line-height:1.7}
-.date-pill{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 13px;color:var(--muted);font-size:10px;white-space:nowrap}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:34px}
-.stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:19px 20px;box-shadow:var(--shadow)}
-.stat-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}
-.stat-icon{height:31px;width:31px;border-radius:9px;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:14px}
-.stat-value{font-size:27px;font-weight:750;letter-spacing:-1px;margin-top:12px}
-.stat-note{font-size:10px;color:var(--muted);margin-top:3px}
-.section-head{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:0 0 16px}
-.section-head h2{font-size:17px;letter-spacing:-.4px}
-.section-head span{font-size:10px;color:var(--muted)}
-.event-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.event-card{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;transition:.2s;display:block}
-.event-card:hover,.session-card:hover{transform:translateY(-3px);box-shadow:0 12px 30px #231b1910}
-.event-cover{height:142px;display:grid;place-items:center;position:relative;overflow:hidden;background:linear-gradient(135deg,#4b1725,#a75d69)}
-.event-cover:before,.event-cover:after{content:"";position:absolute;border:1px solid #ffffff3d;width:150px;height:150px;border-radius:50%}
-.event-cover:after{width:210px;height:210px}
-.event-cover b{position:relative;color:#fff;font-family:Georgia,serif;font-size:36px;font-style:italic;font-weight:400;z-index:1}
-.event-body{padding:16px}
-.event-body h3{font-size:14px;line-height:1.4;margin-bottom:10px}
-.meta{display:flex;flex-direction:column;gap:7px;color:var(--muted);font-size:10px}
-.open-event{display:inline-block;color:var(--accent);font-size:9px;font-weight:850;letter-spacing:1px;margin-top:17px}
-.empty{background:#fff;border:1px dashed #d8d0c8;border-radius:12px;padding:35px 20px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8;grid-column:1/-1}
-.back{display:inline-block;color:var(--accent);font-size:10px;font-weight:850;letter-spacing:1px;margin-bottom:25px}
-.event-heading{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin-bottom:29px}
-.event-heading h1{max-width:750px}
-.session-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:17px}
-.session-card{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;transition:.2s;display:block}
-.session-thumb{height:190px;background:#eee8e2;position:relative;overflow:hidden}
-.session-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s}
-.session-card:hover .session-thumb img{transform:scale(1.04)}
-.thumb-placeholder{height:100%;display:grid;place-items:center;color:#a39a91;font-size:12px;background:linear-gradient(135deg,#eee8e2,#f8f5f0)}
-.session-body{padding:16px}
-.session-tag{font-size:9px;letter-spacing:1.5px;color:var(--accent);font-weight:850;margin-bottom:9px}
-.session-body h3{font-size:14px;margin-bottom:10px;overflow-wrap:anywhere}
-.session-meta{font-size:10px;color:var(--muted);line-height:1.9}
-.session-open{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:9px;color:var(--accent);font-weight:850;letter-spacing:.8px}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 17px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tab{border:1px solid #ded8d1;background:#fff;color:#625a54;padding:9px 15px;border-radius:7px;font-size:10px;font-weight:750;cursor:pointer}
-.tab.active{background:var(--nav);border-color:var(--nav);color:#fff}
-.media-count{font-size:10px;color:var(--muted)}
-.media-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.media-card{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-width:0}
-.media-preview{width:100%;height:210px;object-fit:cover;display:block;background:#eee8e2;cursor:zoom-in}
-video.media-preview{cursor:default}
-.media-info{padding:12px}
-.filename{font-size:10px;font-weight:750;overflow-wrap:anywhere}
-.media-type{font-size:8px;letter-spacing:1.3px;color:var(--muted);margin-top:6px}
-.download{display:block;text-align:center;padding:9px;border-radius:6px;background:var(--nav);color:#fff;font-size:9px;font-weight:800;letter-spacing:.8px;margin-top:11px}
-.viewer{position:fixed;inset:0;background:#100d0eee;z-index:30;display:none;align-items:center;justify-content:center;padding:55px 20px 20px}
-.viewer.open{display:flex}.viewer img{max-width:95vw;max-height:88vh;object-fit:contain}
-.close{position:absolute;right:20px;top:14px;background:#ffffff15;border:1px solid #ffffff55;color:#fff;border-radius:50%;width:39px;height:39px;font-size:25px;cursor:pointer}
-footer{padding:22px 42px;color:var(--muted);font-size:9px;border-top:1px solid var(--line)}
-.mobile-brand{display:none}
-@media(max-width:1050px){.sidebar{width:210px}.main{margin-left:210px}.content{padding:32px 25px 60px}.topbar{padding:0 25px}.event-grid,.session-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.media-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:700px){.sidebar{width:100%;height:62px;inset:auto 0 0;padding:6px 12px;flex-direction:row;justify-content:space-around;align-items:center;box-shadow:0 -5px 20px #0000000b}.brand,.nav-label,.sidebar-bottom{display:none}.nav-link{margin:0;padding:8px 10px;display:flex;flex-direction:column;gap:3px;font-size:8px;min-width:65px}.nav-icon{font-size:16px}.main{margin-left:0;padding-bottom:62px}.topbar{height:58px;padding:0 17px}.content{padding:28px 16px 45px}.welcome{align-items:flex-start;flex-direction:column;margin-bottom:22px}.date-pill{display:none}.stats{gap:8px}.stat{padding:13px 11px}.stat-top{font-size:9px}.stat-icon{width:27px;height:27px}.stat-value{font-size:22px}.stat-note{font-size:8px}.event-grid,.session-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.event-cover{height:112px}.event-cover b{font-size:29px}.event-body{padding:12px}.event-body h3{font-size:12px}.meta{font-size:9px}.open-event{font-size:8px}.session-thumb{height:130px}.session-body{padding:11px}.session-body h3{font-size:11px}.session-meta{font-size:9px}.session-open{font-size:8px}.event-heading{align-items:flex-start;flex-direction:column}.media-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.media-preview{height:155px}.media-info{padding:9px}.toolbar{margin:22px 0 14px}footer{padding:18px;text-align:center}}
-@media(max-width:370px){.event-grid,.session-grid{grid-template-columns:1fr}.session-thumb{height:175px}.stats{grid-template-columns:1fr 1fr}.stat:last-child{grid-column:1/-1}}
-</style></head><body>
-<aside class="sidebar">
- <a class="brand" href="./index.html"><span class="brand-mark">Q</span><span>QRBooth</span></a>
- <div class="nav-label">WORKSPACE</div>
- <a class="nav-link" href="./index.html"><span class="nav-icon">▦</span>Dashboard</a>
- <a class="nav-link" href="./index.html#events"><span class="nav-icon">▣</span>Events</a>
- <div class="sidebar-bottom">DIGITAL PHOTO GALLERY<br>© 2026 QRBooth</div>
-</aside>
-
-<div class="main"><header class="topbar"><div class="breadcrumb"><a href="./index.html">Dashboard</a> / <a id="event-crumb" href="./index.html">Event</a> / <strong>Session</strong></div><div class="top-right"><span>Photobooth Gallery</span><span class="avatar">Q</span></div></header>
-<main class="content">
- <a id="back-link" class="back" href="./index.html">← &nbsp; KEMBALI KE EVENT</a>
- <div class="eyebrow">SESSION GALLERY</div><h1 id="session-name">Memuat galeri...</h1><p class="subtitle" id="event-info"></p>
- <div class="toolbar"><div class="tabs"><button class="tab active" data-category="originals">Originals</button><button class="tab" data-category="prints">Prints</button><button class="tab" data-category="animated">Animated</button></div><span id="media-count" class="media-count"></span></div>
- <div class="media-grid" id="media-grid"><div class="empty">Memuat media...</div></div>
-</main><footer>QRBooth · Digital Photo Gallery</footer></div>
-<div class="viewer" id="viewer"><button class="close" id="close-viewer">&times;</button><img id="viewer-image" alt="Preview foto"></div>
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161213"><title>Session Gallery — QRBooth</title><link rel="stylesheet" href="./assets/style.css"></head><body class="cust">
+<header class="chead"><span class="logo"><i>Q</i>QR<em>Booth</em></span><span class="t" id="evt"></span></header>
+<main class="cwrap">
+<a class="back" id="back" href="#">← Kembali ke event</a>
+<section class="hero"><h1 id="name">Memuat galeri...</h1><div class="chips"><span class="chip" id="info"></span></div></section>
+<div class="tabs" role="tablist" id="tabs"><button class="tab on" data-c="originals">Originals<small></small></button><button class="tab" data-c="prints">Prints<small></small></button><button class="tab" data-c="animated">Animated<small></small></button></div>
+<div class="mgrid" id="grid"><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div></div>
+</main><footer class="cfoot">© 2026 QRBooth — Digital Photo Gallery</footer>
+<div class="lb" id="lb"><span class="ct" id="ct"></span><button class="x" id="x" aria-label="Tutup">×</button><button class="pv" id="pv" aria-label="Sebelumnya">‹</button><img id="lbi" alt="Preview foto"><button class="nx" id="nx" aria-label="Berikutnya">›</button></div>
+<script src="./assets/common.js"></script>
 <script>
-const params=new URLSearchParams(location.search),eventId=params.get("event"),sessionId=params.get("session"),grid=document.getElementById("media-grid");let sessionData=null,category="originals";
-function esc(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function safe(v){return /^[a-zA-Z0-9_-]+$/.test(v||"");}
-async function load(){
- if(!safe(eventId)||!safe(sessionId))throw new Error("Alamat galeri tidak valid.");
- const base=`./data/events/${encodeURIComponent(eventId)}`;
- const [er,sr]=await Promise.all([fetch(`${base}/event.json`),fetch(`${base}/sessions/${encodeURIComponent(sessionId)}/session.json`)]);
- if(!er.ok||!sr.ok)throw new Error("Data event atau sesi tidak ditemukan.");
- const event=await er.json();sessionData=await sr.json();document.title=`${sessionId} — ${event.event_name} — QRBooth`;
- document.getElementById("session-name").textContent=sessionId;document.getElementById("event-info").textContent=`${event.event_name} · ${event.location||"Lokasi belum diatur"}`;
- document.getElementById("back-link").href=`./event.html?id=${encodeURIComponent(eventId)}`;document.getElementById("event-crumb").textContent=event.event_name;document.getElementById("event-crumb").href=`./event.html?id=${encodeURIComponent(eventId)}`;render();
-}
+const P=new URLSearchParams(location.search),eventId=P.get("event"),sessionId=P.get("session");
+let data=null,cat="originals",imgs=[],cur=0;
+const media=c=>(data.media||[]).filter(m=>m.category===c&&m.secure_url);
 function render(){
- const media=(sessionData.media||[]).filter(m=>m.category===category&&m.secure_url);
- document.getElementById("media-count").textContent=media.length+" file";
- if(!media.length){grid.innerHTML='<div class="empty">Belum ada media pada kategori ini.</div>';return;}
- grid.innerHTML=media.map(m=>{const url=esc(m.secure_url),name=esc(m.filename||"Untitled"),video=m.media_type==="video",gif=m.media_type==="gif";return `<article class="media-card">${video?`<video class="media-preview" src="${url}" controls preload="metadata" playsinline></video>`:`<img class="media-preview" src="${url}" alt="${name}" loading="lazy">`}<div class="media-info"><div class="filename">${name}</div><div class="media-type">${video?"VIDEO":gif?"GIF":"PHOTO"}</div><a class="download" href="${url}" target="_blank" rel="noopener">LIHAT / UNDUH ↗</a></div></article>`;}).join("");
- grid.querySelectorAll("img.media-preview").forEach(img=>img.addEventListener("click",()=>{document.getElementById("viewer-image").src=img.src;document.getElementById("viewer").classList.add("open");}));
+ document.querySelectorAll(".tab").forEach(t=>{t.classList.toggle("on",t.dataset.c===cat);t.querySelector("small").textContent=media(t.dataset.c).length;});
+ const list=media(cat);
+ if(!list.length){grid.innerHTML='<div class="state"><b>Belum ada media</b>Kategori ini belum berisi foto atau video.</div>';imgs=[];return;}
+ grid.innerHTML=list.map(m=>{const u=esc(m.secure_url),n=esc(m.filename||"Untitled"),v=m.media_type==="video";
+ return `<article class="mc">${v?`<video class="mp" src="${u}" controls preload="metadata" playsinline></video>`:`<img class="mp" src="${u}" alt="${n}" loading="lazy">`}<div class="mi"><span class="fn">${n}</span><a class="dl" href="${u}" target="_blank" rel="noopener" download>Lihat / unduh</a></div></article>`}).join("");
+ imgs=[...grid.querySelectorAll("img.mp")];imgs.forEach((im,i)=>im.onclick=()=>open(i));
 }
-document.querySelectorAll(".tab").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.remove("active"));b.classList.add("active");category=b.dataset.category;render();}));
-function close(){document.getElementById("viewer").classList.remove("open");document.getElementById("viewer-image").src="";}
-document.getElementById("close-viewer").addEventListener("click",close);document.getElementById("viewer").addEventListener("click",e=>{if(e.target.id==="viewer")close();});document.addEventListener("keydown",e=>{if(e.key==="Escape")close();});
-load().catch(err=>{document.getElementById("session-name").textContent="Galeri tidak tersedia";grid.innerHTML=`<div class="empty">${esc(err.message)}</div>`;});
+function show(i){cur=(i+imgs.length)%imgs.length;lbi.src=imgs[cur].src;ct.textContent=`${cur+1} / ${imgs.length}`;pv.style.display=nx.style.display=imgs.length<2?"none":"grid";}
+function open(i){show(i);lb.classList.add("open");}
+function shut(){lb.classList.remove("open");lbi.src="";}
+x.onclick=shut;pv.onclick=()=>show(cur-1);nx.onclick=()=>show(cur+1);
+lb.onclick=e=>{if(e.target===lb)shut()};
+document.addEventListener("keydown",e=>{if(!lb.classList.contains("open"))return;if(e.key==="Escape")shut();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);});
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{cat=t.dataset.c;render();});
+async function load(){
+ if(!safeId(eventId)||!safeId(sessionId))throw Error("Alamat galeri tidak valid.");
+ const base=`./data/events/${encodeURIComponent(eventId)}`;
+ const [ev,s]=await Promise.all([getJSON(`${base}/event.json`,"Data event atau sesi tidak ditemukan."),getJSON(`${base}/sessions/${encodeURIComponent(sessionId)}/session.json`,"Data event atau sesi tidak ditemukan.")]);
+ data=s;document.title=`${sessionId} — ${ev.event_name} — QRBooth`;
+ document.getElementById("name").textContent=sessionId;info.textContent=`${ev.event_name} · ${ev.location||"Lokasi belum diatur"}`;evt.textContent=ev.event_name||"";
+ back.href=`./event.html?id=${encodeURIComponent(eventId)}`;render();
+}
+load().catch(err=>{document.getElementById("name").textContent="Galeri tidak tersedia";info.hidden=true;document.getElementById("tabs").style.display="none";grid.innerHTML=`<div class="state"><b>Tidak bisa membuka galeri</b>${esc(err.message)}</div>`;});
 </script></body></html>
