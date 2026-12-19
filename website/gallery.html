@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161213"><title>Session Gallery — QRBooth</title><link rel="stylesheet" href="./assets/style.css"></head><body class="cust">
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#161213"><title>Session Gallery — QRBooth</title><link rel="stylesheet" href="./style.css"></head><body class="cust">
 <header class="chead"><span class="logo"><i>Q</i>QR<em>Booth</em></span><span class="t" id="evt"></span></header>
 <main class="cwrap">
 <a class="back" id="back" href="#">← Kembali ke event</a>
@@ -7,7 +7,7 @@
 <div class="mgrid" id="grid"><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div><div class="sk" style="aspect-ratio:3/4"></div></div>
 </main><footer class="cfoot">© 2026 QRBooth — Digital Photo Gallery</footer>
 <div class="lb" id="lb"><span class="ct" id="ct"></span><button class="x" id="x" aria-label="Tutup">×</button><button class="pv" id="pv" aria-label="Sebelumnya">‹</button><img id="lbi" alt="Preview foto"><button class="nx" id="nx" aria-label="Berikutnya">›</button></div>
-<script src="./assets/common.js"></script>
+<script src="./common.js"></script>
 <script>
 const P=new URLSearchParams(location.search),eventId=P.get("event"),sessionId=P.get("session");
 let data=null,cat="originals",imgs=[],cur=0;
