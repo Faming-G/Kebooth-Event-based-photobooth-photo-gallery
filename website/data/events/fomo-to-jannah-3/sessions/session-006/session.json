@@ -1,0 +1,52 @@
+{
+    "session_id": "session-006",
+    "event_id": "fomo-to-jannah-3",
+    "created_at": "2026-12-20T08:25:15+07:00",
+    "completed_at": "2026-12-20T08:26:02+07:00",
+    "status": "completed",
+    "media_count": 7,
+    "media": [
+        {
+            "filename": "IMG_0016_20261220_082514.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729968/QRBooth/fomo-to-jannah-3/session-006/originals/IMG_0016_20261220_082514.jpg"
+        },
+        {
+            "filename": "IMG_0017_20261220_082525.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729974/QRBooth/fomo-to-jannah-3/session-006/originals/IMG_0017_20261220_082525.jpg"
+        },
+        {
+            "filename": "IMG_0018_20261220_082537.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729981/QRBooth/fomo-to-jannah-3/session-006/originals/IMG_0018_20261220_082537.jpg"
+        },
+        {
+            "filename": "20261220_082540_542.jpg",
+            "category": "prints",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729982/QRBooth/fomo-to-jannah-3/session-006/prints/20261220_082540_542.jpg"
+        },
+        {
+            "filename": "thumb_20261220_082540_542.jpg",
+            "category": "prints",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729984/QRBooth/fomo-to-jannah-3/session-006/prints/thumb_20261220_082540_542.jpg"
+        },
+        {
+            "filename": "20261220_082540_542.mp4",
+            "category": "animated",
+            "media_type": "video",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/video/upload/v1797729991/QRBooth/fomo-to-jannah-3/session-006/animated/20261220_082540_542.mp4"
+        },
+        {
+            "filename": "20261220_082540_542_mp4.jpg",
+            "category": "animated",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797729993/QRBooth/fomo-to-jannah-3/session-006/animated/20261220_082540_542_mp4.png"
+        }
+    ]
+}
