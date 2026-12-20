@@ -26,5 +26,12 @@
         "event_date": "2026-12-20",
         "location": "Collab Hub by Paragon",
         "status": "active"
+    },
+    {
+        "event_id": "fomo-to-jannah-2",
+        "event_name": "Fomo To Jannah",
+        "event_date": "2026-12-20",
+        "location": "Collabhub GIK",
+        "status": "active"
     }
 ]
