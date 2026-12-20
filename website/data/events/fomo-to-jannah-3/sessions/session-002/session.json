@@ -1,0 +1,22 @@
+{
+    "session_id": "session-002",
+    "event_id": "fomo-to-jannah-3",
+    "created_at": "2026-12-20T08:06:15+07:00",
+    "completed_at": "2026-12-20T08:06:47+07:00",
+    "status": "completed",
+    "media_count": 2,
+    "media": [
+        {
+            "filename": "IMG_0004_20261220_080614.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797728813/QRBooth/fomo-to-jannah-3/session-002/originals/IMG_0004_20261220_080614.jpg"
+        },
+        {
+            "filename": "IMG_0005_20261220_080625.JPG",
+            "category": "originals",
+            "media_type": "image",
+            "secure_url": "https://res.cloudinary.com/j2nnprg9/image/upload/v1797728820/QRBooth/fomo-to-jannah-3/session-002/originals/IMG_0005_20261220_080625.jpg"
+        }
+    ]
+}
