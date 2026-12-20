@@ -1,0 +1,17 @@
+{
+    "event_id": "fomo-to-jannah-3",
+    "event_name": "Fomo To Jannah",
+    "event_date": "2026-12-20",
+    "location": "Collab Hub GIK",
+    "created_at": "2026-12-20T07:57:14+07:00",
+    "status": "active",
+    "sessions": [
+        {
+            "session_id": "session-001",
+            "status": "completed",
+            "media_count": 7,
+            "created_at": "2026-12-20T07:58:04+07:00",
+            "completed_at": "2026-12-20T07:58:52+07:00"
+        }
+    ]
+}
