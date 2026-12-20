@@ -33,6 +33,13 @@
             "media_count": 7,
             "created_at": "2026-12-20T08:12:29+07:00",
             "completed_at": "2026-12-20T08:13:16+07:00"
+        },
+        {
+            "session_id": "session-005",
+            "status": "completed",
+            "media_count": 7,
+            "created_at": "2026-12-20T08:17:53+07:00",
+            "completed_at": "2026-12-20T08:18:40+07:00"
         }
     ]
 }
